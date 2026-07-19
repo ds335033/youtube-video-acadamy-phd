@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Youtube, MonitorPlay, Code2, Sparkles, ChevronRight, CheckCircle2 } from "lucide-react";
+import { PlaySquare, Monitor, Code2, Sparkles, ChevronRight, CheckCircle2 } from "lucide-react";
 import Image from "next/image";
 
 export default function LandingPage() {
@@ -75,10 +75,10 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               { title: "AI Agentic Tools", icon: <Code2 />, desc: "Integrate powerful AI agent softwares to automate and scale your content creation." },
-              { title: "Google Developer Tools", icon: <MonitorPlay />, desc: "Learn to leverage the Google Developer Program, APIs, and Vibecoding." },
-              { title: "OBS & Livestreaming", icon: <Youtube />, desc: "Master OBS Studio for professional-grade livestreaming and recording." },
+              { title: "Google Developer Tools", icon: <Monitor />, desc: "Learn to leverage the Google Developer Program, APIs, and Vibecoding." },
+              { title: "OBS & Livestreaming", icon: <PlaySquare />, desc: "Master OBS Studio for professional-grade livestreaming and recording." },
               { title: "Website Building", icon: <Sparkles />, desc: "Design and build stunning landing pages and platforms to own your audience." },
-              { title: "YouTube Partner Program", icon: <MonitorPlay />, desc: "Monetization strategies, Ads, and everything to make your channel profitable." },
+              { title: "YouTube Partner Program", icon: <Monitor />, desc: "Monetization strategies, Ads, and everything to make your channel profitable." },
               { title: "1-on-1 Mentorship", icon: <CheckCircle2 />, desc: "Premium, personalized guidance tailored for beginners and curious creators." },
             ].map((feature, i) => (
               <div key={i} className="p-8 rounded-2xl bg-white/[0.03] border border-white/10 hover:bg-white/[0.06] transition-colors group">
