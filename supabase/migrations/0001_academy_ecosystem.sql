@@ -5,7 +5,7 @@ CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 
 -- 1. Courses Table
 CREATE TABLE IF NOT EXISTS public.courses (
-    id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+    id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
     title TEXT NOT NULL,
     description TEXT,
     difficulty_level TEXT,
@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS public.courses (
 
 -- 2. Modules Table (Lessons inside a course)
 CREATE TABLE IF NOT EXISTS public.modules (
-    id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+    id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
     course_id UUID REFERENCES public.courses(id) ON DELETE CASCADE,
     title TEXT NOT NULL,
     description TEXT,
@@ -31,7 +31,7 @@ CREATE TABLE IF NOT EXISTS public.modules (
 
 -- 3. User Progress Table (Gamification)
 CREATE TABLE IF NOT EXISTS public.user_progress (
-    id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+    id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
     user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE,
     module_id UUID REFERENCES public.modules(id) ON DELETE CASCADE,
     status TEXT DEFAULT 'in_progress', -- 'in_progress', 'completed'
@@ -43,7 +43,7 @@ CREATE TABLE IF NOT EXISTS public.user_progress (
 
 -- 4. Achievements & Badges Table
 CREATE TABLE IF NOT EXISTS public.achievements (
-    id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+    id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
     name TEXT NOT NULL,
     description TEXT,
     badge_icon_url TEXT,
@@ -53,7 +53,7 @@ CREATE TABLE IF NOT EXISTS public.achievements (
 
 -- 5. User Achievements (Unlocked badges)
 CREATE TABLE IF NOT EXISTS public.user_achievements (
-    id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+    id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
     user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE,
     achievement_id UUID REFERENCES public.achievements(id) ON DELETE CASCADE,
     unlocked_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL,
